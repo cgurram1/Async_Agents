@@ -3,11 +3,12 @@
 ## ⚡ Quick Start (3 Commands)
 
 ```bash
-# 1. Setup everything
-./setup.sh
 
-# 2. Start Redis
+# 1. Start Redis
 docker-compose up -d redis
+
+# 2. Setup everything
+./setup.sh
 
 # 3. Start the app
 ./start-all.sh
