@@ -1,0 +1,199 @@
+Django ASGI + SQLAlchemy + Celery Demo App
+============================================
+
+demo-app/
+│
+├── 📚 Documentation
+│   ├── README.md                    # Complete documentation
+│   ├── QUICKSTART.md               # Quick start guide
+│   ├── ARCHITECTURE.md             # Architecture details
+│   ├── PROJECT_SUMMARY.md          # Project summary
+│   └── PROJECT_TREE.txt            # This file
+│
+├── ⚙️  Configuration Files
+│   ├── requirements.txt             # Python dependencies
+│   ├── docker-compose.yml          # Docker services (Redis)
+│   ├── .env.example                # Environment template
+│   ├── .gitignore                  # Git ignore rules
+│   └── manage.py                   # Django management script
+│
+├── 🚀 Executable Scripts
+│   ├── setup.sh                    # Initial setup (chmod +x)
+│   ├── start-all.sh                # Start all services (chmod +x)
+│   ├── stop-all.sh                 # Stop all services (chmod +x)
+│   ├── run.sh                      # Run helper (chmod +x)
+│   └── test_api.sh                 # API testing script (chmod +x)
+│
+├── 🔧 Django Configuration (config/)
+│   ├── __init__.py                 # Celery app initialization
+│   ├── settings.py                 # Django + ASGI + Celery settings
+│   ├── asgi.py                     # ASGI application entry point
+│   ├── celery.py                   # Celery configuration
+│   └── urls.py                     # Main URL routing
+│
+├── 🤖 Agents Application (agents/)
+│   ├── __init__.py                 # App initialization
+│   ├── apps.py                     # Django app config
+│   ├── models.py                   # SQLAlchemy models (async)
+│   │                                 └─ AgentTask model
+│   │                                 └─ Database session management
+│   │
+│   ├── tasks.py                    # Celery tasks (5 agents)
+│   │                                 ├─ nlp_sentiment_agent (15-25s)
+│   │                                 ├─ computer_vision_agent (20-35s)
+│   │                                 ├─ time_series_forecasting_agent (30-45s)
+│   │                                 ├─ recommendation_engine_agent (10-20s)
+│   │                                 └─ anomaly_detection_agent (25-40s)
+│   │
+│   ├── views.py                    # REST API views
+│   │                                 ├─ start_agent_task (POST)
+│   │                                 ├─ get_task_status (GET)
+│   │                                 ├─ list_tasks (GET)
+│   │                                 └─ health_check (GET)
+│   │
+│   ├── views_ui.py                 # UI views
+│   │                                 └─ index (Dashboard)
+│   │
+│   ├── consumers.py                # WebSocket consumers
+│   │                                 └─ TaskConsumer (real-time updates)
+│   │
+│   ├── routing.py                  # WebSocket URL routing
+│   ├── urls.py                     # API URL patterns
+│   ├── urls_ui.py                  # UI URL patterns
+│   ├── admin.py                    # Django admin (empty)
+│   ├── tests.py                    # Test cases
+│   └── migrations/                 # Django migrations
+│       └── __init__.py
+│
+├── 🎨 Frontend (templates/)
+│   └── index.html                  # Dashboard with 5 agent buttons
+│                                     ├─ Modern responsive UI
+│                                     ├─ Real-time progress bars
+│                                     ├─ WebSocket integration
+│                                     └─ Result display
+│
+└── 📁 Static Files (static/)
+    └── .gitkeep
+
+════════════════════════════════════════════════════════════════════
+
+🎯 KEY COMPONENTS
+
+1. Django ASGI Server (Daphne/Uvicorn)
+   └─ Handles HTTP + WebSocket connections
+   └─ Routes to Django views and Channels consumers
+
+2. SQLAlchemy Async ORM
+   └─ AgentTask model for task tracking
+   └─ Async database operations (asyncpg/aiosqlite)
+
+3. Celery Distributed Task Queue
+   └─ 5 dummy agent tasks (10-60 seconds)
+   └─ Progress tracking with WebSocket updates
+   └─ Redis as message broker
+
+4. Django Channels + WebSocket
+   └─ Real-time task progress updates
+   └─ TaskConsumer for bidirectional communication
+
+5. Redis
+   └─ DB 0: Celery broker (task queue)
+   └─ DB 1: Channels layer (WebSocket messages)
+
+════════════════════════════════════════════════════════════════════
+
+🔌 API ENDPOINTS
+
+REST API:
+  GET  /api/health/              Health check
+  POST /api/tasks/start/         Start new agent task
+  GET  /api/tasks/<task_id>/     Get task status
+  GET  /api/tasks/               List all tasks
+
+WebSocket:
+  WS   /ws/task/<task_id>/       Real-time task updates
+
+UI:
+  GET  /                         Dashboard
+
+════════════════════════════════════════════════════════════════════
+
+🚀 QUICK START
+
+1. Setup:
+   ./setup.sh
+
+2. Start Redis:
+   docker-compose up -d redis
+
+3. Start services:
+   ./start-all.sh
+
+4. Open browser:
+   http://localhost:8000
+
+5. Test API:
+   ./test_api.sh
+
+════════════════════════════════════════════════════════════════════
+
+📊 5 DUMMY AGENT TASKS
+
+🗣️  NLP Sentiment Agent (15-25s)
+    └─ Simulates sentiment analysis on text
+    └─ 6 processing stages
+    └─ Returns: sentiment, confidence score
+
+👁️  Computer Vision Agent (20-35s)
+    └─ Simulates object detection in images
+    └─ 7 processing stages
+    └─ Returns: detected objects, bounding boxes
+
+📈 Time Series Forecasting (30-45s)
+    └─ Simulates LSTM-based forecasting
+    └─ 8 processing stages
+    └─ Returns: predictions, trend analysis
+
+🎯 Recommendation Engine (10-20s)
+    └─ Simulates collaborative filtering
+    └─ 6 processing stages
+    └─ Returns: top 5 recommendations
+
+🚨 Anomaly Detection (25-40s)
+    └─ Simulates autoencoder-based detection
+    └─ 7 processing stages
+    └─ Returns: anomalies, severity levels
+
+════════════════════════════════════════════════════════════════════
+
+🛠️  TECHNOLOGY STACK
+
+Backend:
+  • Python 3.10+
+  • Django 5.0 (ASGI)
+  • Daphne/Uvicorn (ASGI servers)
+  • Django Channels (WebSocket)
+  • SQLAlchemy 2.0 (Async ORM)
+  • Celery 5.3 (Task queue)
+  • Redis (Message broker)
+
+Frontend:
+  • Vanilla JavaScript
+  • Modern CSS (Grid, Flexbox)
+  • WebSocket API
+
+Database:
+  • SQLite (default)
+  • PostgreSQL (optional)
+
+════════════════════════════════════════════════════════════════════
+
+📦 TOTAL FILES: 30+
+
+Python files: 20
+Config files: 5
+Documentation: 5
+Scripts: 5
+Frontend: 1
+
+════════════════════════════════════════════════════════════════════

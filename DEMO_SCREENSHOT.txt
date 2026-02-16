@@ -1,0 +1,73 @@
+╔══════════════════════════════════════════════════════════════════╗
+║           🤖 AGENT TASK DASHBOARD - DEMO APP                     ║
+║      Django ASGI + SQLAlchemy + Celery - 5 Async ML Agents      ║
+╚══════════════════════════════════════════════════════════════════╝
+
+┌──────────────────┐ ┌──────────────────┐ ┌──────────────────┐
+│  🗣️ NLP Agent   │ │  👁️ CV Agent    │ │ 📈 Forecasting  │
+│  Sentiment       │ │  Object          │ │  Time Series     │
+│  Analysis        │ │  Detection       │ │  Prediction      │
+│                  │ │                  │ │                  │
+│ [Start Analysis] │ │ [Start Detection]│ │ [Start Forecast] │
+│                  │ │                  │ │                  │
+│ ▓▓▓▓▓▓▓░░░ 60%  │ │                  │ │                  │
+│ Running model... │ │                  │ │                  │
+└──────────────────┘ └──────────────────┘ └──────────────────┘
+
+┌──────────────────┐ ┌──────────────────┐
+│ 🎯 Recommendation│ │ 🚨 Anomaly       │
+│  Personalized    │ │  Pattern         │
+│  Suggestions     │ │  Detection       │
+│                  │ │                  │
+│ [Get Recs]       │ │ [Detect Anomaly] │
+│                  │ │                  │
+│                  │ │ ▓▓▓▓▓▓▓▓▓▓ 100%  │
+│                  │ │ ✓ Completed!     │
+└──────────────────┘ └──────────────────┘
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 TASK RESULTS
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ 🚨 Anomaly Detection Agent                      10:30:45 AM ┃
+┣━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┫
+┃ ✓ Completed                                                  ┃
+┃                                                              ┃
+┃ {                                                            ┃
+┃   "agent": "Anomaly Detection",                             ┃
+┃   "total_data_points": 5000,                                ┃
+┃   "anomalies_detected": 12,                                 ┃
+┃   "anomaly_rate": "1.2%",                                   ┃
+┃   "severity_distribution": {                                ┃
+┃     "high": 3,                                              ┃
+┃     "medium": 5,                                            ┃
+┃     "low": 4                                                ┃
+┃   },                                                         ┃
+┃   "processing_time": "32s"                                  ┃
+┃ }                                                            ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ 🗣️ NLP Sentiment Agent                         10:30:12 AM ┃
+┣━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┫
+┃ ✓ Completed                                                  ┃
+┃                                                              ┃
+┃ {                                                            ┃
+┃   "agent": "NLP Sentiment Analysis",                        ┃
+┃   "sentiment": "positive",                                  ┃
+┃   "confidence": 0.94,                                       ┃
+┃   "processing_time": "18s"                                  ┃
+┃ }                                                            ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+FEATURES:
+✓ Real-time WebSocket updates (no polling!)
+✓ Beautiful gradient UI with animations
+✓ Progress bars with stage indicators
+✓ Fully async (Django ASGI + SQLAlchemy)
+✓ Distributed workers (Celery + Redis)
+✓ 5 dummy ML agents (10-60 second tasks)
+
