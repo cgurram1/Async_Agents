@@ -37,76 +37,26 @@ A fully async demo application showcasing Django ASGI, SQLAlchemy (async), and C
                      └──────────────┘
 ```
 
-## Installation
+## Setup
 
-### 1. Prerequisites
-
-- Python 3.10+
-- Redis (or Docker)
-- Node.js (optional, for development)
-
-### 2. Setup
+**Follow [START_HERE.md](START_HERE.md) for the recommended setup.** In short:
 
 ```bash
-# Create virtual environment
-python -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
-
-# Install dependencies
-pip install -r requirements.txt
-
-# Copy environment file
-cp .env.example .env
-
-# Start Redis (using Docker)
+# 1. Start Redis
 docker-compose up -d redis
 
-# Or install Redis locally
-# macOS: brew install redis && brew services start redis
-# Ubuntu: sudo apt install redis-server && sudo service redis-server start
-# Windows: Download from https://redis.io/download
+# 2. Setup everything (venv, deps, .env, DB)
+./setup.sh
+
+# 3. Start the app (Django + Celery in one go)
+./start-all.sh
 ```
 
-### 3. Initialize Database
+Then open **http://localhost:8000**.
 
-```bash
-# Initialize SQLAlchemy database
-python -c "import asyncio; from agents.models import init_db; asyncio.run(init_db())"
+**Prerequisites:** Docker (for Redis), Python 3.10+. On Windows you may need to run the script steps manually; see [GETTING_STARTED.md](GETTING_STARTED.md) for details.
 
-# Run Django migrations (for admin/auth)
-python manage.py migrate
-
-# Create superuser (optional)
-python manage.py createsuperuser
-```
-
-## Running the Application
-
-You need to run **3 separate terminals**:
-
-### Terminal 1: Django ASGI Server
-
-```bash
-# Using Daphne
-daphne -b 0.0.0.0 -p 8000 config.asgi:application
-
-# OR using Uvicorn
-uvicorn config.asgi:application --host 0.0.0.0 --port 8000 --reload
-```
-
-### Terminal 2: Celery Worker
-
-```bash
-celery -A config worker --loglevel=info --pool=solo
-```
-
-> **Note**: Use `--pool=solo` on Windows. On Linux/macOS, you can use `--pool=prefork` or `--pool=gevent`
-
-### Terminal 3: Celery Flower (Optional - Monitoring UI)
-
-```bash
-celery -A config flower --port=5555
-```
+To run Django, Celery, and Flower in separate terminals instead of `start-all.sh`, see the **Manual Start** section in [START_HERE.md](START_HERE.md).
 
 ## Usage
 
